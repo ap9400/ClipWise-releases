@@ -1,15 +1,45 @@
-# ClipWise
+<h1 align="center">ClipWise</h1>
 
-A clipboard manager and AI text assistant for macOS.
+<p align="center">
+  <strong>A clipboard manager and AI text assistant for macOS.</strong>
+</p>
 
-This repository hosts the downloads and the automatic-update feed. The source
-lives in a separate private repository.
+<p align="center">
+  <a href="../../releases/latest"><strong>⬇ Download ClipWise</strong></a>
+</p>
+
+---
+
+## What it does
+
+**Clipboard history that finds things.** Search runs over the full content of an
+entry rather than a truncated title, so text buried deep inside something you
+copied last week is still findable. Exact matches always rank first, punctuation
+and symbols are treated loosely — "dont" finds "don't", `&` finds "and" — and
+results are ranked by where the match lands.
+
+**AI text transforms.** Rewrite, summarize, explain, or run your own saved prompts
+against whatever you copied. Bring your own backend: Claude Code or Codex CLI,
+the Anthropic or OpenAI APIs, or a local model through Ollama or LM Studio.
+
+**Protected Secrets.** Passwords and keys live in the Keychain behind Touch ID.
+Press **⌃⌘P** anywhere to search them by name or tag, hit Return, and Touch ID
+copies the value to the clipboard. Values are never shown on screen. Passwords
+can be bulk-imported from a Chrome, Edge, Brave, Vivaldi or Opera CSV export.
+
+**Reader.** Select text anywhere and press **⇧⌃R** to have it read aloud with the
+current word highlighted — using macOS voices out of the box, or an optional
+neural voice that runs entirely on your Mac.
+
+**A CLI for agents.** `clipwise` exposes the history to scripts and coding agents:
+read the clipboard, search it, pull an entry by id, or pipe something through a
+transform and back.
+
+Requires macOS 14 (Sonoma) or later on an **Apple Silicon** Mac.
 
 ---
 
 ## Install
-
-### **[⬇ Download ClipWise](../../releases/latest)**
 
 1. Download `ClipWise-<version>.zip` from the latest release.
 2. Unzip it and drag **ClipWise.app** into your **Applications** folder.
