@@ -13,6 +13,46 @@ lived through it and deserves to know it is gone.
 
 ## Unreleased
 
+## 2.10.0 — 2026-08-31
+
+### Changed
+- Settings › AI now starts with a single Model menu instead of a list of
+  provider cards. Pick a model and ClipWise switches to it — provider and
+  model can no longer disagree about what is selected. Signing in, API keys
+  and which providers appear in that menu have moved to a Manage Providers
+  window, reachable from the same place.
+
+### Added
+- Settings › AI now shows whether you are signed in to Claude Code, the
+  account it is using and your plan — the same way the ChatGPT option
+  already did. Previously there was no way to tell from inside ClipWise
+  whether your Claude subscription was actually connected.
+- The Reader shows a small floating animation above the window while the AI
+  voice is loading or your audio is first being generated, instead of a
+  plain spinner — with status text that tells you which is actually
+  happening.
+- The Reader now remembers audio it's already generated for a reading. Click
+  back to a part you already heard and it plays instantly instead of
+  regenerating; click ahead to a part that hasn't been read yet and it starts
+  generating right there.
+
+### Fixed
+- Choosing an AI model in Settings now actually takes effect. Picking a model
+  could previously snap straight back to the one you already had — most
+  visibly if you had a GPT model selected and tried to switch to Claude — and
+  there was no way to get it to stick.
+- The Claude models offered in Settings no longer name a specific version.
+  They were labelled from a list baked into each ClipWise build, so the app
+  went on offering "Claude Opus 4.8" long after Opus had moved on. Your
+  transforms were always running on the current model; only the label was
+  wrong. Claude Code now decides which model each choice means, so the list
+  cannot fall behind again.
+- Long sentences in the Reader are no longer cut off mid-phrase with an
+  abrupt voice change partway through — the AI voice now keeps a whole
+  sentence together far more often.
+- The Reader window no longer lets you resize it down to the point where
+  ordinary text wrapping looks broken.
+
 ## 2.9.0 — 2026-08-04
 
 ### Added

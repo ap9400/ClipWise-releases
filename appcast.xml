@@ -3,6 +3,34 @@
     <channel>
         <title>ClipWise</title>
         <item>
+            <title>2.10.0</title>
+            <pubDate>Mon, 31 Aug 2026 20:44:28 -0600</pubDate>
+            <link>https://github.com/ap9400/ClipWise-releases</link>
+            <sparkle:fullReleaseNotesLink>https://github.com/ap9400/ClipWise-releases/blob/main/CHANGELOG.md</sparkle:fullReleaseNotesLink>
+            <sparkle:version>73</sparkle:version>
+            <sparkle:shortVersionString>2.10.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[<h3>Changed</h3>
+<ul>
+<li>Settings › AI now starts with a single Model menu instead of a list of provider cards. Pick a model and ClipWise switches to it — provider and model can no longer disagree about what is selected. Signing in, API keys and which providers appear in that menu have moved to a Manage Providers window, reachable from the same place.</li>
+</ul>
+<h3>Added</h3>
+<ul>
+<li>Settings › AI now shows whether you are signed in to Claude Code, the account it is using and your plan — the same way the ChatGPT option already did. Previously there was no way to tell from inside ClipWise whether your Claude subscription was actually connected.</li>
+<li>The Reader shows a small floating animation above the window while the AI voice is loading or your audio is first being generated, instead of a plain spinner — with status text that tells you which is actually happening.</li>
+<li>The Reader now remembers audio it's already generated for a reading. Click back to a part you already heard and it plays instantly instead of regenerating; click ahead to a part that hasn't been read yet and it starts generating right there.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>Choosing an AI model in Settings now actually takes effect. Picking a model could previously snap straight back to the one you already had — most visibly if you had a GPT model selected and tried to switch to Claude — and there was no way to get it to stick.</li>
+<li>The Claude models offered in Settings no longer name a specific version. They were labelled from a list baked into each ClipWise build, so the app went on offering "Claude Opus 4.8" long after Opus had moved on. Your transforms were always running on the current model; only the label was wrong. Claude Code now decides which model each choice means, so the list cannot fall behind again.</li>
+<li>Long sentences in the Reader are no longer cut off mid-phrase with an abrupt voice change partway through — the AI voice now keeps a whole sentence together far more often.</li>
+<li>The Reader window no longer lets you resize it down to the point where ordinary text wrapping looks broken.</li>
+</ul>
+]]></description>
+            <enclosure url="https://github.com/ap9400/ClipWise-releases/releases/download/2.10.0/ClipWise-2.10.0.zip" length="7189272" type="application/octet-stream" sparkle:edSignature="P/GmVfAhrPZ00gVO706cxfynlFxBPZAMtb0bhC4KiuRpgKJjIqFD0x3hXuo0B0Qyfcmj/jvYOTG9fTi6Qj1CDA=="/>
+        </item>
+        <item>
             <title>2.9.0</title>
             <pubDate>Tue, 04 Aug 2026 18:06:04 -0600</pubDate>
             <link>https://github.com/ap9400/ClipWise-releases</link>
@@ -45,36 +73,6 @@
 </ul>
 ]]></description>
             <enclosure url="https://github.com/ap9400/ClipWise-releases/releases/download/2.8.0/ClipWise-2.8.0.zip" length="6902208" type="application/octet-stream" sparkle:edSignature="b92M+XZU9TE6sxhHpd9eRwK5KBJqUKBCiF9wRRLDrz2pCMq7Y564YPYe9yEF5jcIeawDrGzT+qVvlXncflDvBw=="/>
-        </item>
-        <item>
-            <title>2.7.1</title>
-            <pubDate>Mon, 27 Jul 2026 16:16:52 -0600</pubDate>
-            <link>https://github.com/ap9400/ClipWise-releases</link>
-            <sparkle:fullReleaseNotesLink>https://github.com/ap9400/ClipWise-releases/blob/main/CHANGELOG.md</sparkle:fullReleaseNotesLink>
-            <sparkle:version>70</sparkle:version>
-            <sparkle:shortVersionString>2.7.1</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<h3>Fixed</h3>
-<ul>
-<li>The Reader no longer plays a voice sample before your text. The local voice engine reports its progress on the same channel it returns audio on, and the app only skipped those progress messages when something was listening for them — so a preview's audio could be handed to your reading instead.</li>
-<li>Word highlighting follows the words actually being spoken again. It was the same fault: the reading received another request's word timings along with its audio, so the highlight had nothing to do with what you heard.</li>
-<li>The Reader's buttons take clicks anywhere on the button. They previously responded only on the drawn icon, a target a few points across, which made the speed − and + look broken and every other control feel unreliable.</li>
-<li>Aiming for a voice's preview button in the voice list no longer selects that voice instead, which restarted the reading.</li>
-</ul>
-<h3>Changed</h3>
-<ul>
-<li>The Reader's toolbar is two rows: what is being read and how it is going on top, controls underneath. Everything previously shared one line and had no room to be legible.</li>
-<li>Playback speed is a <code>− 1.25x +</code> stepper on the player bar rather than buried in a popover, and the presets are still one click away on the readout.</li>
-<li>Background generation of voice previews now waits for your reading to finish. The voice engine answers one request at a time, so previews generated during a reading were not running alongside it — they were running instead of it.</li>
-<li>An available update now shows Sparkle's dialog with the release notes for that version, and Install / Remind Me Later / Skip This Version. It appears once per version; after that the menu-bar badge carries the signal and clicking it reopens the same dialog.</li>
-</ul>
-<h3>Added</h3>
-<ul>
-<li>Update notes. Each release now carries a description of what changed, shown in the update dialog before you install and reachable from there as a full history. Previously an update offered a version number and nothing else.</li>
-<li>A "What's New" window the first time a newly installed version runs, so a change you notice afterwards has somewhere to be explained. It is silent on a first install, where there is nothing to compare against.</li>
-</ul>
-]]></description>
-            <enclosure url="https://github.com/ap9400/ClipWise-releases/releases/download/2.7.1/ClipWise-2.7.1.zip" length="6782425" type="application/octet-stream" sparkle:edSignature="n4eJnRsKJAeLxX9mPAwYk3dPPwwZSju56OSH3YDMwsJx/+kM6i4X4LsMRISF90qRO0on/h7G0X236JZPZHtUDw=="/>
         </item>
     </channel>
 </rss>
