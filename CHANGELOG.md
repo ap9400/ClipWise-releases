@@ -13,6 +13,32 @@ lived through it and deserves to know it is gone.
 
 ## Unreleased
 
+## 2.10.1 — 2026-08-31
+
+### Fixed
+- Claude and Codex models are available again. ClipWise reached them through a
+  helper script that was never included in the app, so on any Mac without a
+  copy of the source code every Claude and Codex model was missing from the
+  model menu and GPT looked like the only option — and installing Claude Code
+  made no difference, because nothing ever looked for it. ClipWise now talks to
+  Claude Code and the Codex CLI directly.
+- Providers you haven't set up are now listed in the model menu and greyed out
+  with the reason, instead of disappearing. A provider vanishing entirely gave
+  no hint that it existed or what was needed to use it.
+- The Claude option shows the same kind of status as the ChatGPT one — signed
+  in, with your plan — rather than "CLI Needed" regardless of whether you were
+  signed in.
+- Explanation titles are generated through whichever AI provider you have
+  selected. They also went through the missing helper script, so they silently
+  did nothing on most machines.
+- A transform that hangs now gives up after three minutes instead of waiting
+  forever.
+
+### Changed
+- Manage Providers groups providers by Subscriptions, API Keys and On This Mac,
+  and each shows a consistent status. It also lists which command-line tools
+  were found on this Mac, with a Check Again button for after you install one.
+
 ## 2.10.0 — 2026-08-31
 
 ### Changed
