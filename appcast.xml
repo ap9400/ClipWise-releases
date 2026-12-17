@@ -3,6 +3,62 @@
     <channel>
         <title>ClipWise</title>
         <item>
+            <title>2.11.0</title>
+            <pubDate>Thu, 17 Dec 2026 12:55:07 -0600</pubDate>
+            <link>https://github.com/ap9400/ClipWise-releases</link>
+            <sparkle:fullReleaseNotesLink>https://github.com/ap9400/ClipWise-releases/blob/main/CHANGELOG.md</sparkle:fullReleaseNotesLink>
+            <sparkle:version>75</sparkle:version>
+            <sparkle:shortVersionString>2.11.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[<h3>Added</h3>
+<ul>
+<li><strong>Phonon, a second local voice.</strong> It is a 71 MB download (Kokoro is over a gigabyte), starts speaking in under a second, and comes with 25 English voices. It runs entirely on your Mac. Pick it from the engine switch in the Reader, or install it from Settings › Reader. Word highlighting with Phonon is exact at each sentence and estimated within it; Kokoro remains the engine with exact word timing.</li>
+<li>Antigravity, Gemini CLI, Grok and OpenCode can now run your transforms, alongside Claude Code and Codex. ClipWise finds whichever of them you have installed.</li>
+<li>A new model picker in the prompt panel, the history header and Settings: models are grouped by tool, searchable, and show whether each tool is ready. Model lists come from the tools themselves, so new models appear without a ClipWise update.</li>
+<li><strong>Model lists keep themselves up to date.</strong> ClipWise notices when one of your AI tools has been updated and re-reads its models, checks again a few times a day, and picks up newly released models for Claude Code, Gemini CLI and the API providers from a small list it downloads — none of which needs a ClipWise update. Models that have just appeared are marked "NEW". The model picker and Settings › AI show when the lists were last checked and have a "Check Now" button; the automatic checks can be switched off there.</li>
+<li><code>clipwise read</code> reads the clipboard aloud in the Reader from a terminal or a script. <code>clipwise read "some text"</code> and piping text in work too.</li>
+<li>A "Back to reading" button appears in the Reader when you scroll away from the word being read.</li>
+<li>Settings › Reader › Memory &amp; Storage: choose how long Kokoro stays in memory after a reading, and how much disk the Reader's audio cache may use.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li><strong>ClipWise uses far less memory.</strong> The Kokoro voice used to be loaded when ClipWise started and held for as long as it ran — one to three gigabytes, whether or not you ever opened the Reader. A voice is now loaded when you start a reading and released after it has gone unused (five minutes by default for Kokoro, right away for Phonon). The cost is that the first Kokoro reading after a quiet spell takes several seconds to begin; set the release time to "Never" in Settings › Reader if you would rather keep the old behaviour. Kokoro itself also needs about a quarter less memory while loaded.</li>
+<li>Images in your history are no longer loaded into memory just to list them; they are read only when a thumbnail or preview is actually shown. Text recognition for copied images uses less memory too.</li>
+<li>Searching is much faster, especially when little or nothing matches. On a large history a keystroke could previously freeze the popup for a second or more.</li>
+<li>After you search, ClipWise lets go of the extra history it loaded once the popup closes, instead of holding it until you quit.</li>
+<li>Opening ClipWise and copying are quicker on large histories.</li>
+<li>The Reader's audio cache is now limited to 500 MB by default, removing the oldest audio first. It previously grew without limit, and had reached several gigabytes on a well-used Mac. Saved readings are not affected.</li>
+<li>The Reader's formatting is rebuilt. Tables are drawn as tables, code sits in a shaded box in a fixed-width font, quotes get a bar down the side, nested lists indent properly, and checkboxes, strikethrough, italics, links and horizontal rules are all recognised. Text copied out of a terminal — indented, and broken at the terminal's width — is now read as the document it is rather than as one long code block. The AI Insights window uses the same formatting.</li>
+<li>The Reader no longer scrolls a little with every word. The page holds still while the word being read is comfortably in view and moves a screenful at a time, and it stops following altogether if you scroll away to look at something else.</li>
+<li>Very wide Reader windows keep the text in a readable column instead of running it edge to edge.</li>
+<li>Each AI tool has its own on/off switch and status in Settings.</li>
+<li>Transforms through Claude Code and Codex no longer load your tools, MCP servers or project instructions, and are kept out of those tools' history.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li><strong>A retired model no longer breaks every transform.</strong> When a tool stops offering the model you had chosen, ClipWise now runs the transform on that tool's current default instead, tells you it did, and keeps doing so until you pick another model.</li>
+<li><strong>"There is no text to read" with the text sitting right there.</strong> If what you selected began with a blank line, a bullet, or a line of dashes, the Reader handed the voice that empty opening on its own, the voice refused it, and the whole reading was abandoned. Openings like that are now skipped, and a passage with nothing sayable in it no longer stops the passages around it.</li>
+<li>The Reader sometimes read what was previously on the clipboard, or reported no selection, when the app you were copying from was slow to respond. It now waits for the copy to actually arrive.</li>
+<li>"Try Again" in the Reader re-reads your original text. It used to re-read the already-formatted version, losing every heading, list and table.</li>
+<li>ClipWise could vanish from the menu bar without a crash report when a voice or AI helper process died while ClipWise was still talking to it. That failure is now reported as an ordinary error instead of ending the app.</li>
+<li>Memory no longer grows each time the sort order or pin position is changed; the previous list was never released.</li>
+<li>Scrolling far down after copying new items no longer shows some items twice.</li>
+<li>Copying the same set of files again is recognised as a duplicate regardless of their order.</li>
+<li>A copy larger than the per-item size limit is now abandoned as soon as the limit is passed, instead of being read into memory in full first.</li>
+<li>A possible crash when an image was deleted while its text was still being recognised.</li>
+<li>The Reader's window title no longer shows Markdown symbols such as <code>##</code>.</li>
+<li>The model shown in the menu bar, Settings, the prompt panel and onboarding is now always the one that actually runs.</li>
+<li>Choosing certain OpenAI models no longer resets itself at the next launch.</li>
+<li>Models for a tool you don't have installed are greyed out with the reason, instead of being offered and then failing.</li>
+<li>When an AI tool is out of quota or not signed in, ClipWise now says which tool and what to do about it.</li>
+<li>ClipWise no longer briefly freezes while checking which Claude models are available.</li>
+<li>The Touch ID prompt for a Protected Secret no longer appears behind the window you are trying to paste into. ClipWise runs without a Dock icon, and macOS was drawing that prompt underneath whatever app was in front — most reliably underneath the password dialog the secret was meant for, so it looked like nothing had happened at all. ClipWise now comes forward for the prompt and puts you straight back into your app afterwards, ready to paste.</li>
+<li>The Protected Secrets search palette (⌃⌘P) now opens in front of everything else and takes the keyboard immediately, instead of sometimes appearing underneath other menu-bar apps' windows. It also opens over full-screen apps, which it previously did not.</li>
+</ul>
+]]></description>
+            <enclosure url="https://github.com/ap9400/ClipWise-releases/releases/download/2.11.0/ClipWise-2.11.0.zip" length="11658792" type="application/octet-stream" sparkle:edSignature="Mm40C2dHGmblnDQE216mLy8khece2obpclrqQahudmSoonafdxXmthcfBkuUlPwrlwHnUigrMpPO2ACcpIWzCQ=="/>
+        </item>
+        <item>
             <title>2.10.1</title>
             <pubDate>Mon, 31 Aug 2026 21:12:42 -0600</pubDate>
             <link>https://github.com/ap9400/ClipWise-releases</link>
@@ -52,31 +108,6 @@
 </ul>
 ]]></description>
             <enclosure url="https://github.com/ap9400/ClipWise-releases/releases/download/2.10.0/ClipWise-2.10.0.zip" length="7189272" type="application/octet-stream" sparkle:edSignature="P/GmVfAhrPZ00gVO706cxfynlFxBPZAMtb0bhC4KiuRpgKJjIqFD0x3hXuo0B0Qyfcmj/jvYOTG9fTi6Qj1CDA=="/>
-        </item>
-        <item>
-            <title>2.9.0</title>
-            <pubDate>Tue, 04 Aug 2026 18:06:04 -0600</pubDate>
-            <link>https://github.com/ap9400/ClipWise-releases</link>
-            <sparkle:fullReleaseNotesLink>https://github.com/ap9400/ClipWise-releases/blob/main/CHANGELOG.md</sparkle:fullReleaseNotesLink>
-            <sparkle:version>72</sparkle:version>
-            <sparkle:shortVersionString>2.9.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<h3>Added</h3>
-<ul>
-<li>Protected Secrets: press Control+Command+P anywhere to search every secret you've saved. Type part of a name, pick with the arrow keys, press Return, and Touch ID copies it to the clipboard as usual. Once you have more than a handful of secrets this replaces having to remember a separate shortcut for each one — and before you type anything, it lists what you used most recently first. Accents and capitals don't matter, so a secret saved for "münchen.de" is found by typing "munchen". The shortcut is rebindable in Settings › Secrets.</li>
-<li>Secrets can now carry tags — comma-separated words like "work, vpn, login" — so you can find one by what it's for and not only by what you called it. Tags are searched alongside the name, are never copied to the clipboard, and never leave your Mac.</li>
-<li>You can now bulk-import passwords from a Chrome or Chromium CSV export. Chrome, Edge, Brave, Vivaldi and Opera can all save every password you have to a CSV file; Settings › Secrets reads that file, shows you what it found, and lets you tick off exactly which entries to keep. Passwords are never shown on screen during the import. Each one you keep becomes a normal Protected Secret in the Keychain behind Touch ID, named after its site and account and tagged with its site — so typing the site name in the search palette finds it straight away.</li>
-<li>Importing the same export a second time no longer quietly doubles everything. Entries you already have are marked "Already saved" and left unticked, so re-importing after saving a few new logins in your browser adds only what's new.</li>
-<li>Settings › Secrets now has a filter box once you have more than a handful of secrets, so a few hundred imported logins are still a list you can find one thing in.</li>
-<li>After an import, ClipWise tells you where that CSV file still is and offers to move it to the Trash. A browser password export is every password you have saved, sitting in plain text in your Downloads folder; importing it here doesn't change that, and nothing is deleted unless you ask for it. If you don't deal with it there and then, Settings › Secrets keeps reminding you until you do — that offer used to disappear the moment the window closed.</li>
-<li>Settings › Secrets has a "Delete All Secrets" option, for starting over or clearing out a browser import — one confirmation, and it removes the Keychain values themselves, not just the list.</li>
-</ul>
-<h3>Security</h3>
-<ul>
-<li>The list of secret names and tags that ClipWise keeps on disk is now readable only by you. It has never held a secret's value — those are in the Keychain — but after a browser import it does describe which sites you have accounts on and under which username, and it was being written with default permissions that let any program running as you read it. Settings › Secrets now says plainly what that file holds.</li>
-</ul>
-]]></description>
-            <enclosure url="https://github.com/ap9400/ClipWise-releases/releases/download/2.9.0/ClipWise-2.9.0.zip" length="7110500" type="application/octet-stream" sparkle:edSignature="OJQAe61wq4p/vS77ZhJVzuvrX8C3A1RE+IROle8qMrbWwYp4bh7edh7XCfBG+nViL9aVRUNu6i2ctqoWLbMwDg=="/>
         </item>
     </channel>
 </rss>

@@ -1,0 +1,368 @@
+{
+  "$comment": "Offline fallback model catalog, last refreshed 2026-12-17 from the tools and catalogs themselves: `codex debug models`, `agy models`, `grok models`, the aliases Claude Code and the Gemini CLI resolve, and the public models.dev listing for the two API providers. `revision` must go up every time this file changes (use the date plus a two-digit counter): the app compares it with the copy published to the releases repo as model-catalog.json and uses whichever is higher, so a published copy with the same number is never picked up. It is only a fallback: ClipWise replaces the API lists from each provider's /models endpoint and the CLI lists from each installed tool, and caches what it finds. Each CLI list marks exactly one entry `default` — that flag is the single definition of the tool's default model. OpenCode ships with only its default entry because its models depend entirely on which providers the user has connected.",
+  "schema": 1,
+  "revision": 2026121701,
+  "anthropic": [
+    {
+      "id": "claude-fable-5-2",
+      "name": "Claude Fable 5.2",
+      "description": "Highest capability for complex tasks",
+      "tier": "premium",
+      "default": true
+    },
+    {
+      "id": "claude-opus-5-5",
+      "name": "Claude Opus 5.5",
+      "description": "Flagship for long, demanding work",
+      "tier": "premium"
+    },
+    {
+      "id": "claude-sonnet-5-5",
+      "name": "Claude Sonnet 5.5",
+      "description": "Best balance of speed and intelligence",
+      "tier": "recommended"
+    },
+    {
+      "id": "claude-haiku-5-5",
+      "name": "Claude Haiku 5.5",
+      "description": "Fastest and least expensive",
+      "tier": "lightweight"
+    },
+    {
+      "id": "claude-fable-5-1",
+      "name": "Claude Fable 5.1",
+      "description": "Previous Fable generation",
+      "tier": "premium"
+    },
+    {
+      "id": "claude-opus-5",
+      "name": "Claude Opus 5",
+      "description": "Previous Opus generation",
+      "tier": "premium"
+    },
+    {
+      "id": "claude-sonnet-5",
+      "name": "Claude Sonnet 5",
+      "description": "Previous Sonnet generation",
+      "tier": "recommended"
+    },
+    {
+      "id": "claude-haiku-4-5",
+      "name": "Claude Haiku 4.5",
+      "description": "Previous Haiku generation",
+      "tier": "lightweight"
+    }
+  ],
+  "openai": [
+    {
+      "id": "gpt-6.3-astra",
+      "name": "GPT-6.3 Astra",
+      "description": "Most capable model",
+      "tier": "premium"
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "name": "GPT-6.2 Sol",
+      "description": "Fast, go-to model for everyday work",
+      "tier": "recommended",
+      "default": true
+    },
+    {
+      "id": "gpt-6.1-terra",
+      "name": "GPT-6.1 Terra",
+      "description": "Efficient, lower-cost model",
+      "tier": "recommended"
+    },
+    {
+      "id": "gpt-6-luna",
+      "name": "GPT-6 Luna",
+      "description": "Fastest and least expensive",
+      "tier": "lightweight"
+    },
+    {
+      "id": "gpt-6.2-astra",
+      "name": "GPT-6.2 Astra",
+      "description": "Previous Astra generation",
+      "tier": "premium"
+    },
+    {
+      "id": "gpt-6.1-sol",
+      "name": "GPT-6.1 Sol",
+      "description": "Previous Sol generation",
+      "tier": "recommended"
+    },
+    {
+      "id": "gpt-5.6-sol",
+      "name": "GPT-5.6 Sol",
+      "description": "Legacy GPT-5.6 flagship",
+      "tier": "premium"
+    },
+    {
+      "id": "gpt-5.6-terra",
+      "name": "GPT-5.6 Terra",
+      "description": "Legacy GPT-5.6 balanced model",
+      "tier": "recommended"
+    },
+    {
+      "id": "gpt-5.6-luna",
+      "name": "GPT-5.6 Luna",
+      "description": "Legacy GPT-5.6 efficient model",
+      "tier": "lightweight"
+    },
+    {
+      "id": "gpt-5.5",
+      "name": "GPT-5.5",
+      "description": "Legacy flagship",
+      "tier": "premium"
+    },
+    {
+      "id": "gpt-5.4",
+      "name": "GPT-5.4",
+      "description": "Legacy frontier model",
+      "tier": "premium"
+    },
+    {
+      "id": "gpt-5.4-mini",
+      "name": "GPT-5.4 Mini",
+      "description": "Legacy low-latency model",
+      "tier": "recommended"
+    }
+  ],
+  "claudeCLI": [
+    {
+      "id": "haiku",
+      "name": "Haiku",
+      "description": "Always the latest Haiku — fastest, resolved by Claude Code at run time",
+      "tier": "lightweight",
+      "default": true
+    },
+    {
+      "id": "sonnet",
+      "name": "Sonnet",
+      "description": "Always the latest Sonnet — resolved by Claude Code at run time",
+      "tier": "recommended"
+    },
+    {
+      "id": "opus",
+      "name": "Opus",
+      "description": "Always the latest Opus — resolved by Claude Code at run time",
+      "tier": "premium"
+    },
+    {
+      "id": "fable",
+      "name": "Fable",
+      "description": "Always the latest Fable — resolved by Claude Code at run time",
+      "tier": "premium"
+    }
+  ],
+  "codexCLI": [
+    {
+      "id": "codex",
+      "name": "Codex Default",
+      "description": "Whichever model Codex is configured to use",
+      "default": true
+    },
+    {
+      "id": "codex-gpt-6.3-astra",
+      "name": "GPT-6.3-Astra",
+      "description": "Our most capable and intuitive model."
+    },
+    {
+      "id": "codex-gpt-6.2-astra",
+      "name": "GPT-6.2-Astra",
+      "description": "Previous generation model for complex coding and professional work."
+    },
+    {
+      "id": "codex-gpt-6.2-sol",
+      "name": "GPT-6.2-Sol",
+      "description": "Fast, go-to model for coding and everyday work."
+    },
+    {
+      "id": "codex-gpt-6.1-terra",
+      "name": "GPT-6.1 Terra",
+      "description": "Efficient model that excels at visual understanding and computer use."
+    },
+    {
+      "id": "codex-gpt-6.1-sol",
+      "name": "GPT-6.1-Sol",
+      "description": "Previous generation model for coding and everyday work."
+    },
+    {
+      "id": "codex-gpt-6-astra",
+      "name": "GPT-6-Astra",
+      "description": "Previous generation model for complex coding and professional work."
+    },
+    {
+      "id": "codex-gpt-6-sol",
+      "name": "GPT-6-Sol",
+      "description": "Legacy model for coding and everyday work."
+    },
+    {
+      "id": "codex-gpt-6-luna",
+      "name": "GPT-6-Luna",
+      "description": "Fast and affordable model for easier tasks."
+    },
+    {
+      "id": "codex-gpt-5.6-luna",
+      "name": "GPT-5.6-Luna",
+      "description": "Legacy fast model for simpler tasks."
+    }
+  ],
+  "geminiCLI": [
+    {
+      "id": "gemini",
+      "name": "Gemini Default",
+      "description": "Whichever model the Gemini CLI is configured to use",
+      "default": true
+    },
+    {
+      "id": "gemini:auto",
+      "name": "Auto",
+      "description": "Lets the Gemini CLI pick per request"
+    },
+    {
+      "id": "gemini:pro",
+      "name": "Pro",
+      "description": "Always the latest Gemini Pro — resolved by the Gemini CLI"
+    },
+    {
+      "id": "gemini:flash",
+      "name": "Flash",
+      "description": "Always the latest Gemini Flash — resolved by the Gemini CLI"
+    },
+    {
+      "id": "gemini:flash-lite",
+      "name": "Flash-Lite",
+      "description": "Always the latest Gemini Flash-Lite — resolved by the Gemini CLI"
+    }
+  ],
+  "antigravityCLI": [
+    {
+      "id": "antigravity",
+      "name": "Antigravity Default",
+      "description": "Whichever model Antigravity is configured to use",
+      "default": true
+    },
+    {
+      "id": "antigravity:gemini-4-neon-high",
+      "name": "Gemini 4 Neon (High)",
+      "description": "gemini-4-neon-high"
+    },
+    {
+      "id": "antigravity:gemini-4-neon-xhigh",
+      "name": "Gemini 4 Neon (XHigh)",
+      "description": "gemini-4-neon-xhigh"
+    },
+    {
+      "id": "antigravity:gemini-4-neon-medium",
+      "name": "Gemini 4 Neon (Medium)",
+      "description": "gemini-4-neon-medium"
+    },
+    {
+      "id": "antigravity:gemini-4-neon-low",
+      "name": "Gemini 4 Neon (Low)",
+      "description": "gemini-4-neon-low"
+    },
+    {
+      "id": "antigravity:gemini-4-carbon-medium",
+      "name": "Gemini 4 Carbon (Medium)",
+      "description": "gemini-4-carbon-medium"
+    },
+    {
+      "id": "antigravity:gemini-4-carbon-high",
+      "name": "Gemini 4 Carbon (High)",
+      "description": "gemini-4-carbon-high"
+    },
+    {
+      "id": "antigravity:gemini-4-carbon-low",
+      "name": "Gemini 4 Carbon (Low)",
+      "description": "gemini-4-carbon-low"
+    },
+    {
+      "id": "antigravity:gemini-4-hydrogen-high",
+      "name": "Gemini 4 Hydrogen (High)",
+      "description": "gemini-4-hydrogen-high"
+    },
+    {
+      "id": "antigravity:gemini-4-hydrogen-xhigh",
+      "name": "Gemini 4 Hydrogen (XHigh)",
+      "description": "gemini-4-hydrogen-xhigh"
+    },
+    {
+      "id": "antigravity:gemini-4-hydrogen-medium",
+      "name": "Gemini 4 Hydrogen (Medium)",
+      "description": "gemini-4-hydrogen-medium"
+    },
+    {
+      "id": "antigravity:gemini-4-hydrogen-low",
+      "name": "Gemini 4 Hydrogen (Low)",
+      "description": "gemini-4-hydrogen-low"
+    },
+    {
+      "id": "antigravity:gemini-pro-orchestrator-neon",
+      "name": "Orchestrator (Neon)",
+      "description": "gemini-pro-orchestrator-neon"
+    },
+    {
+      "id": "antigravity:gemini-pro-orchestrator",
+      "name": "Orchestrator (Carbon)",
+      "description": "gemini-pro-orchestrator"
+    },
+    {
+      "id": "antigravity:gemini-pro-orchestrator-argon",
+      "name": "Orchestrator (Argon)",
+      "description": "gemini-pro-orchestrator-argon"
+    },
+    {
+      "id": "antigravity:claude-opus-5-5-low",
+      "name": "Claude Opus 5.5 (Low)",
+      "description": "claude-opus-5-5-low"
+    },
+    {
+      "id": "antigravity:claude-opus-5-5-medium",
+      "name": "Claude Opus 5.5 (Medium)",
+      "description": "claude-opus-5-5-medium"
+    },
+    {
+      "id": "antigravity:claude-opus-5-5-high",
+      "name": "Claude Opus 5.5 (High)",
+      "description": "claude-opus-5-5-high"
+    },
+    {
+      "id": "antigravity:claude-sonnet-5-5-low",
+      "name": "Claude Sonnet 5.5 (Low)",
+      "description": "claude-sonnet-5-5-low"
+    },
+    {
+      "id": "antigravity:claude-sonnet-5-5-medium",
+      "name": "Claude Sonnet 5.5 (Medium)",
+      "description": "claude-sonnet-5-5-medium"
+    },
+    {
+      "id": "antigravity:claude-sonnet-5-5-high",
+      "name": "Claude Sonnet 5.5 (High)",
+      "description": "claude-sonnet-5-5-high"
+    }
+  ],
+  "grokCLI": [
+    {
+      "id": "grok",
+      "name": "Grok Default",
+      "description": "Whichever model the Grok CLI is configured to use",
+      "default": true
+    },
+    {
+      "id": "grok:grok-4.7",
+      "name": "Grok 4.7",
+      "description": "grok-4.7"
+    }
+  ],
+  "opencodeCLI": [
+    {
+      "id": "opencode",
+      "name": "OpenCode Default",
+      "description": "Whichever model OpenCode is configured to use",
+      "default": true
+    }
+  ]
+}

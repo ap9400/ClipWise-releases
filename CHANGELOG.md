@@ -13,6 +13,122 @@ lived through it and deserves to know it is gone.
 
 ## Unreleased
 
+## 2.11.0 — 2026-12-17
+
+### Added
+- **Phonon, a second local voice.** It is a 71 MB download (Kokoro is over a
+  gigabyte), starts speaking in under a second, and comes with 25 English
+  voices. It runs entirely on your Mac. Pick it from the engine switch in the
+  Reader, or install it from Settings › Reader. Word highlighting with Phonon is
+  exact at each sentence and estimated within it; Kokoro remains the engine with
+  exact word timing.
+- Antigravity, Gemini CLI, Grok and OpenCode can now run your transforms,
+  alongside Claude Code and Codex. ClipWise finds whichever of them you have
+  installed.
+- A new model picker in the prompt panel, the history header and Settings:
+  models are grouped by tool, searchable, and show whether each tool is ready.
+  Model lists come from the tools themselves, so new models appear without a
+  ClipWise update.
+- **Model lists keep themselves up to date.** ClipWise notices when one of
+  your AI tools has been updated and re-reads its models, checks again a few
+  times a day, and picks up newly released models for Claude Code, Gemini CLI
+  and the API providers from a small list it downloads — none of which needs a
+  ClipWise update. Models that have just appeared are marked "NEW". The model
+  picker and Settings › AI show when the lists were last checked and have a
+  "Check Now" button; the automatic checks can be switched off there.
+- `clipwise read` reads the clipboard aloud in the Reader from a terminal or a
+  script. `clipwise read "some text"` and piping text in work too.
+- A "Back to reading" button appears in the Reader when you scroll away from
+  the word being read.
+- Settings › Reader › Memory & Storage: choose how long Kokoro stays in memory
+  after a reading, and how much disk the Reader's audio cache may use.
+
+### Changed
+- **ClipWise uses far less memory.** The Kokoro voice used to be loaded when
+  ClipWise started and held for as long as it ran — one to three gigabytes,
+  whether or not you ever opened the Reader. A voice is now loaded when you
+  start a reading and released after it has gone unused (five minutes by
+  default for Kokoro, right away for Phonon). The cost is that the first Kokoro
+  reading after a quiet spell takes several seconds to begin; set the release
+  time to "Never" in Settings › Reader if you would rather keep the old
+  behaviour. Kokoro itself also needs about a quarter less memory while loaded.
+- Images in your history are no longer loaded into memory just to list them;
+  they are read only when a thumbnail or preview is actually shown. Text
+  recognition for copied images uses less memory too.
+- Searching is much faster, especially when little or nothing matches. On a
+  large history a keystroke could previously freeze the popup for a second or
+  more.
+- After you search, ClipWise lets go of the extra history it loaded once the
+  popup closes, instead of holding it until you quit.
+- Opening ClipWise and copying are quicker on large histories.
+- The Reader's audio cache is now limited to 500 MB by default, removing the
+  oldest audio first. It previously grew without limit, and had reached several
+  gigabytes on a well-used Mac. Saved readings are not affected.
+- The Reader's formatting is rebuilt. Tables are drawn as tables, code sits in
+  a shaded box in a fixed-width font, quotes get a bar down the side, nested
+  lists indent properly, and checkboxes, strikethrough, italics, links and
+  horizontal rules are all recognised. Text copied out of a terminal —
+  indented, and broken at the terminal's width — is now read as the document
+  it is rather than as one long code block. The AI Insights window uses the
+  same formatting.
+- The Reader no longer scrolls a little with every word. The page holds still
+  while the word being read is comfortably in view and moves a screenful at a
+  time, and it stops following altogether if you scroll away to look at
+  something else.
+- Very wide Reader windows keep the text in a readable column instead of
+  running it edge to edge.
+- Each AI tool has its own on/off switch and status in Settings.
+- Transforms through Claude Code and Codex no longer load your tools, MCP
+  servers or project instructions, and are kept out of those tools' history.
+
+### Fixed
+- **A retired model no longer breaks every transform.** When a tool stops
+  offering the model you had chosen, ClipWise now runs the transform on that
+  tool's current default instead, tells you it did, and keeps doing so until
+  you pick another model.
+- **"There is no text to read" with the text sitting right there.** If what you
+  selected began with a blank line, a bullet, or a line of dashes, the Reader
+  handed the voice that empty opening on its own, the voice refused it, and the
+  whole reading was abandoned. Openings like that are now skipped, and a
+  passage with nothing sayable in it no longer stops the passages around it.
+- The Reader sometimes read what was previously on the clipboard, or reported
+  no selection, when the app you were copying from was slow to respond. It now
+  waits for the copy to actually arrive.
+- "Try Again" in the Reader re-reads your original text. It used to re-read the
+  already-formatted version, losing every heading, list and table.
+- ClipWise could vanish from the menu bar without a crash report when a voice
+  or AI helper process died while ClipWise was still talking to it. That
+  failure is now reported as an ordinary error instead of ending the app.
+- Memory no longer grows each time the sort order or pin position is changed;
+  the previous list was never released.
+- Scrolling far down after copying new items no longer shows some items twice.
+- Copying the same set of files again is recognised as a duplicate regardless
+  of their order.
+- A copy larger than the per-item size limit is now abandoned as soon as the
+  limit is passed, instead of being read into memory in full first.
+- A possible crash when an image was deleted while its text was still being
+  recognised.
+- The Reader's window title no longer shows Markdown symbols such as `##`.
+- The model shown in the menu bar, Settings, the prompt panel and onboarding is
+  now always the one that actually runs.
+- Choosing certain OpenAI models no longer resets itself at the next launch.
+- Models for a tool you don't have installed are greyed out with the reason,
+  instead of being offered and then failing.
+- When an AI tool is out of quota or not signed in, ClipWise now says which
+  tool and what to do about it.
+- ClipWise no longer briefly freezes while checking which Claude models are
+  available.
+- The Touch ID prompt for a Protected Secret no longer appears behind the
+  window you are trying to paste into. ClipWise runs without a Dock icon, and
+  macOS was drawing that prompt underneath whatever app was in front — most
+  reliably underneath the password dialog the secret was meant for, so it
+  looked like nothing had happened at all. ClipWise now comes forward for the
+  prompt and puts you straight back into your app afterwards, ready to paste.
+- The Protected Secrets search palette (⌃⌘P) now opens in front of everything
+  else and takes the keyboard immediately, instead of sometimes appearing
+  underneath other menu-bar apps' windows. It also opens over full-screen apps,
+  which it previously did not.
+
 ## 2.10.1 — 2026-08-31
 
 ### Fixed
