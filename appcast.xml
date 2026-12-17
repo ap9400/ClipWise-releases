@@ -3,6 +3,22 @@
     <channel>
         <title>ClipWise</title>
         <item>
+            <title>2.11.1</title>
+            <pubDate>Thu, 17 Dec 2026 13:05:44 -0600</pubDate>
+            <link>https://github.com/ap9400/ClipWise-releases</link>
+            <sparkle:fullReleaseNotesLink>https://github.com/ap9400/ClipWise-releases/blob/main/CHANGELOG.md</sparkle:fullReleaseNotesLink>
+            <sparkle:version>76</sparkle:version>
+            <sparkle:shortVersionString>2.11.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[<h3>Fixed</h3>
+<ul>
+<li>The model picker no longer scrolls by itself as you move the pointer over it. Each row the pointer touched was being scrolled to the middle of the list, which put a different row under the pointer, and so on.</li>
+<li>A model your AI tool has stopped listing is no longer shown as your selected model. ClipWise shows and uses that tool's default instead, and goes back to your choice if the tool offers it again.</li>
+</ul>
+]]></description>
+            <enclosure url="https://github.com/ap9400/ClipWise-releases/releases/download/2.11.1/ClipWise-2.11.1.zip" length="11661478" type="application/octet-stream" sparkle:edSignature="PqDgfATl/IaKlR9IYlDFB82fdm81OdWu8UDyeP0oAzJCwxbTc0iGFMRjbOV29dOfbFQNoA4x/0aATTnberg2Cg=="/>
+        </item>
+        <item>
             <title>2.11.0</title>
             <pubDate>Thu, 17 Dec 2026 12:55:07 -0600</pubDate>
             <link>https://github.com/ap9400/ClipWise-releases</link>
@@ -80,34 +96,6 @@
 </ul>
 ]]></description>
             <enclosure url="https://github.com/ap9400/ClipWise-releases/releases/download/2.10.1/ClipWise-2.10.1.zip" length="7215761" type="application/octet-stream" sparkle:edSignature="zuxxm3DGSaUOMYZlql/HGFdw4E3J6apDhjoyrjQHgde6ZKcpDViTRQPMq0M/ev2bx0/LBQOTY7RRDrUk7uYRAA=="/>
-        </item>
-        <item>
-            <title>2.10.0</title>
-            <pubDate>Mon, 31 Aug 2026 20:44:28 -0600</pubDate>
-            <link>https://github.com/ap9400/ClipWise-releases</link>
-            <sparkle:fullReleaseNotesLink>https://github.com/ap9400/ClipWise-releases/blob/main/CHANGELOG.md</sparkle:fullReleaseNotesLink>
-            <sparkle:version>73</sparkle:version>
-            <sparkle:shortVersionString>2.10.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<h3>Changed</h3>
-<ul>
-<li>Settings › AI now starts with a single Model menu instead of a list of provider cards. Pick a model and ClipWise switches to it — provider and model can no longer disagree about what is selected. Signing in, API keys and which providers appear in that menu have moved to a Manage Providers window, reachable from the same place.</li>
-</ul>
-<h3>Added</h3>
-<ul>
-<li>Settings › AI now shows whether you are signed in to Claude Code, the account it is using and your plan — the same way the ChatGPT option already did. Previously there was no way to tell from inside ClipWise whether your Claude subscription was actually connected.</li>
-<li>The Reader shows a small floating animation above the window while the AI voice is loading or your audio is first being generated, instead of a plain spinner — with status text that tells you which is actually happening.</li>
-<li>The Reader now remembers audio it's already generated for a reading. Click back to a part you already heard and it plays instantly instead of regenerating; click ahead to a part that hasn't been read yet and it starts generating right there.</li>
-</ul>
-<h3>Fixed</h3>
-<ul>
-<li>Choosing an AI model in Settings now actually takes effect. Picking a model could previously snap straight back to the one you already had — most visibly if you had a GPT model selected and tried to switch to Claude — and there was no way to get it to stick.</li>
-<li>The Claude models offered in Settings no longer name a specific version. They were labelled from a list baked into each ClipWise build, so the app went on offering "Claude Opus 4.8" long after Opus had moved on. Your transforms were always running on the current model; only the label was wrong. Claude Code now decides which model each choice means, so the list cannot fall behind again.</li>
-<li>Long sentences in the Reader are no longer cut off mid-phrase with an abrupt voice change partway through — the AI voice now keeps a whole sentence together far more often.</li>
-<li>The Reader window no longer lets you resize it down to the point where ordinary text wrapping looks broken.</li>
-</ul>
-]]></description>
-            <enclosure url="https://github.com/ap9400/ClipWise-releases/releases/download/2.10.0/ClipWise-2.10.0.zip" length="7189272" type="application/octet-stream" sparkle:edSignature="P/GmVfAhrPZ00gVO706cxfynlFxBPZAMtb0bhC4KiuRpgKJjIqFD0x3hXuo0B0Qyfcmj/jvYOTG9fTi6Qj1CDA=="/>
         </item>
     </channel>
 </rss>

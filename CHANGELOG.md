@@ -13,6 +13,16 @@ lived through it and deserves to know it is gone.
 
 ## Unreleased
 
+## 2.11.1 — 2026-12-17
+
+### Fixed
+- The model picker no longer scrolls by itself as you move the pointer over
+  it. Each row the pointer touched was being scrolled to the middle of the
+  list, which put a different row under the pointer, and so on.
+- A model your AI tool has stopped listing is no longer shown as your selected
+  model. ClipWise shows and uses that tool's default instead, and goes back to
+  your choice if the tool offers it again.
+
 ## 2.11.0 — 2026-12-17
 
 ### Added
