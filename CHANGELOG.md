@@ -13,6 +13,21 @@ lived through it and deserves to know it is gone.
 
 ## Unreleased
 
+## 2.12.0 — 2026-12-18
+
+### Changed
+- **Settings › AI is reorganised.** It now has two sections, switched at the
+  top: "Models & Providers" and "Commands & Shortcuts". The first shows the
+  default model on its own, with every provider listed underneath — its
+  status, how many models it offers, and a switch to hide it.
+- Opening a provider now shows its settings in place, with a back arrow,
+  instead of a separate window laid over Settings.
+- Each command in "Commands & Shortcuts" shows its full name and the start of
+  its prompt, with its model and shortcut on a line of their own. Names no
+  longer wrap a few letters at a time.
+- "Manage Providers" in the clipboard popup's model menu opens straight to
+  Settings › AI.
+
 ## 2.11.2 — 2026-12-18
 
 ### Fixed
