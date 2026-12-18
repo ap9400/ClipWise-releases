@@ -3,6 +3,29 @@
     <channel>
         <title>ClipWise</title>
         <item>
+            <title>2.11.2</title>
+            <pubDate>Fri, 18 Dec 2026 11:02:04 -0600</pubDate>
+            <link>https://github.com/ap9400/ClipWise-releases</link>
+            <sparkle:fullReleaseNotesLink>https://github.com/ap9400/ClipWise-releases/blob/main/CHANGELOG.md</sparkle:fullReleaseNotesLink>
+            <sparkle:version>77</sparkle:version>
+            <sparkle:shortVersionString>2.11.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[<h3>Fixed</h3>
+<ul>
+<li><strong>Strange noises in the middle of a Phonon reading.</strong> Now and then the Phonon voice would finish a sentence and not stop: a few seconds of silence, then several seconds of garbled noise, before carrying on with the next sentence. The highlight also fell behind through that sentence, because the noise was counted as part of it. ClipWise now notices when this happens and has the voice say the sentence again, so neither the noise nor the lag reaches you. Audio saved before this update is regenerated the next time it is read.</li>
+<li>The Reader now shows the top of the text as soon as a reading starts. It used to stay wherever the page had been scrolled until the first word was spoken, and reading the same text again did not go back to the top at all.</li>
+</ul>
+<ul>
+<li>The clipboard popup closes again when you click into another app. It could be left sitting on top of everything until you clicked the menu-bar icon a second time.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li>Scrolling the Reader yourself now holds the page still for six seconds after your last scroll, then returns to the word being read. Before, the page could be pulled back while you were still scrolling, and once the word was out of sight it stayed lost until you pressed "Back to reading" — which is still there if you don't want to wait.</li>
+</ul>
+]]></description>
+            <enclosure url="https://github.com/ap9400/ClipWise-releases/releases/download/2.11.2/ClipWise-2.11.2.zip" length="11671837" type="application/octet-stream" sparkle:edSignature="YFCu2Z1Hw4esCqh2C7JctvE5pdDBh0AFHsethM1qq9UQEWBja3+NH7jY1WxtE7HJ6w4Q5oNM0Jgo6ixPgu27DQ=="/>
+        </item>
+        <item>
             <title>2.11.1</title>
             <pubDate>Thu, 17 Dec 2026 13:05:44 -0600</pubDate>
             <link>https://github.com/ap9400/ClipWise-releases</link>
@@ -73,29 +96,6 @@
 </ul>
 ]]></description>
             <enclosure url="https://github.com/ap9400/ClipWise-releases/releases/download/2.11.0/ClipWise-2.11.0.zip" length="11658792" type="application/octet-stream" sparkle:edSignature="Mm40C2dHGmblnDQE216mLy8khece2obpclrqQahudmSoonafdxXmthcfBkuUlPwrlwHnUigrMpPO2ACcpIWzCQ=="/>
-        </item>
-        <item>
-            <title>2.10.1</title>
-            <pubDate>Mon, 31 Aug 2026 21:12:42 -0600</pubDate>
-            <link>https://github.com/ap9400/ClipWise-releases</link>
-            <sparkle:fullReleaseNotesLink>https://github.com/ap9400/ClipWise-releases/blob/main/CHANGELOG.md</sparkle:fullReleaseNotesLink>
-            <sparkle:version>74</sparkle:version>
-            <sparkle:shortVersionString>2.10.1</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<h3>Fixed</h3>
-<ul>
-<li>Claude and Codex models are available again. ClipWise reached them through a helper script that was never included in the app, so on any Mac without a copy of the source code every Claude and Codex model was missing from the model menu and GPT looked like the only option — and installing Claude Code made no difference, because nothing ever looked for it. ClipWise now talks to Claude Code and the Codex CLI directly.</li>
-<li>Providers you haven't set up are now listed in the model menu and greyed out with the reason, instead of disappearing. A provider vanishing entirely gave no hint that it existed or what was needed to use it.</li>
-<li>The Claude option shows the same kind of status as the ChatGPT one — signed in, with your plan — rather than "CLI Needed" regardless of whether you were signed in.</li>
-<li>Explanation titles are generated through whichever AI provider you have selected. They also went through the missing helper script, so they silently did nothing on most machines.</li>
-<li>A transform that hangs now gives up after three minutes instead of waiting forever.</li>
-</ul>
-<h3>Changed</h3>
-<ul>
-<li>Manage Providers groups providers by Subscriptions, API Keys and On This Mac, and each shows a consistent status. It also lists which command-line tools were found on this Mac, with a Check Again button for after you install one.</li>
-</ul>
-]]></description>
-            <enclosure url="https://github.com/ap9400/ClipWise-releases/releases/download/2.10.1/ClipWise-2.10.1.zip" length="7215761" type="application/octet-stream" sparkle:edSignature="zuxxm3DGSaUOMYZlql/HGFdw4E3J6apDhjoyrjQHgde6ZKcpDViTRQPMq0M/ev2bx0/LBQOTY7RRDrUk7uYRAA=="/>
         </item>
     </channel>
 </rss>

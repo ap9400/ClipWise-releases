@@ -13,6 +13,31 @@ lived through it and deserves to know it is gone.
 
 ## Unreleased
 
+## 2.11.2 — 2026-12-18
+
+### Fixed
+- **Strange noises in the middle of a Phonon reading.** Now and then the Phonon
+  voice would finish a sentence and not stop: a few seconds of silence, then
+  several seconds of garbled noise, before carrying on with the next sentence.
+  The highlight also fell behind through that sentence, because the noise was
+  counted as part of it. ClipWise now notices when this happens and has the
+  voice say the sentence again, so neither the noise nor the lag reaches you.
+  Audio saved before this update is regenerated the next time it is read.
+- The Reader now shows the top of the text as soon as a reading starts. It
+  used to stay wherever the page had been scrolled until the first word was
+  spoken, and reading the same text again did not go back to the top at all.
+
+- The clipboard popup closes again when you click into another app. It could
+  be left sitting on top of everything until you clicked the menu-bar icon a
+  second time.
+
+### Changed
+- Scrolling the Reader yourself now holds the page still for six seconds after
+  your last scroll, then returns to the word being read. Before, the page could
+  be pulled back while you were still scrolling, and once the word was out of
+  sight it stayed lost until you pressed "Back to reading" — which is still
+  there if you don't want to wait.
+
 ## 2.11.1 — 2026-12-17
 
 ### Fixed
