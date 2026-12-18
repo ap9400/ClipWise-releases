@@ -13,6 +13,36 @@ lived through it and deserves to know it is gone.
 
 ## Unreleased
 
+## 2.13.0 — 2026-12-18
+
+### Added
+
+- **Download a voice without leaving the Reader.** Pick Phonon or Kokoro
+  before it is installed and the Reader shows what the voice is, how big the
+  download is, and a Download button with progress, right over your text. The
+  reading starts by itself when it finishes. Kokoro used to send you to
+  Settings for this.
+- If you are reading with the macOS voice and have never installed another,
+  the Reader offers the Phonon voice once, in a bar you can dismiss for good.
+- Search in the Reader's voice list, by name or by how the voice is described.
+
+### Changed
+
+- **A cleaner Reader window.** The title of what you are reading now sits in
+  the title bar beside the close button, instead of on a second line under a
+  bar that only said "ClipWise Reader", which gives that line back to the
+  text. The play button, speed control, status labels, voice list and error
+  messages have all been redrawn to match.
+- In a narrow Reader window the engine switch becomes a menu, so the name of
+  the voice no longer shrinks to a single letter.
+
+### Fixed
+
+- **A new reading opens at its first line.** It used to open with the top of
+  the text cut off or part-way down the page, and stayed there until the
+  first spoken word pulled it back. Two separate faults caused it, one of
+  which could leave the first lines impossible to scroll up to at all.
+
 ## 2.12.0 — 2026-12-18
 
 ### Changed
